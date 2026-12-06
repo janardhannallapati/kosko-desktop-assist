@@ -36,9 +36,10 @@ const para = (text) => ({ type: 'paragraph', attrs: { textAlign: null }, content
 const roundTrip = (json) => parse(render(json));
 
 describe('value rules: a stored value is one of a fixed list, or a bounded number', () => {
-  it('names five callout kinds and seven cell shades', () => {
+  it('names five callout kinds and fourteen cell shades (seven light, then their strong twins, 0.7.0)', () => {
     expect(CALLOUT_KINDS).toEqual(['note', 'info', 'tip', 'warning', 'danger']);
-    expect(CELL_SHADES).toEqual(['grey', 'red', 'orange', 'yellow', 'green', 'blue', 'purple']);
+    expect(CELL_SHADES.slice(0, 7)).toEqual(['grey', 'red', 'orange', 'yellow', 'green', 'blue', 'purple']);
+    expect(CELL_SHADES.slice(7)).toEqual(CELL_SHADES.slice(0, 7).map((s) => `strong-${s}`));
   });
 
   it('calloutKind: a known kind is kept, anything else reads as note', () => {

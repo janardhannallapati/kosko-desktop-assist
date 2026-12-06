@@ -1,4 +1,5 @@
-// A colour from somewhere else -> the NAME of the nearest cell shade, or null (Kosko 726).
+// A colour from somewhere else -> the NAME of the nearest cell shade, or null (Kosko 726). A fill dark enough that
+// white text reads better on it than black is that family's STRONG shade (Kosko 772): Word's header rows, for one.
 //
 // The colour is never kept. A cell stores a name from CELL_SHADES and Kosko's stylesheet gives that name a
 // light and a dark value, each measured for contrast; an arbitrary colour would be neither theme-aware nor
@@ -6,6 +7,11 @@
 // Evernote writes and what a browser's CSSOM rewrites a hex to. Anything else is no shade.
 import { NOTE_PALETTE } from './note-palette.js';
 import { CELL_SHADES } from './block-values.js';
+
+// sRGB relative luminance (WCAG 2): white text out-contrasts black on a fill below this, so the fill is strong.
+const STRONG_BELOW = 0.179;
+const linear = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const luminanceOf = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
 
 // The hue of each shade's own colour family, in degrees. A colour maps to the family whose hue is nearest.
 const HUES = Object.freeze({ red: 0, orange: 25, yellow: 48, green: 142, blue: 221, purple: 262 });
@@ -33,10 +39,16 @@ export function cellShadeOfColour(value) {
   if (typeof value !== 'string') return null;
   const rgb = rgbOf(value);
   if (!rgb) return null;
-  // Kosko's own export first, so a shade survives the round trip exactly (its tints are near-white).
+  // Kosko's own export first, so a shade survives the round trip exactly (light tints and strong fills alike).
   const own = OWN.get(hexOf(rgb));
   if (own) return own;
-  const [r, g, b] = rgb.map((c) => c / 255);
+  const unit = rgb.map((c) => c / 255);
+  const name = lightFamily(unit);
+  return name !== null && luminanceOf(unit) < STRONG_BELOW ? `strong-${name}` : name;
+}
+
+// The light family a colour belongs to, or null for near-white.
+function lightFamily([r, g, b]) {
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
   const delta = max - min;

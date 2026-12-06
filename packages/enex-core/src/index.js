@@ -11,7 +11,7 @@ export { NoteImage, NoteAttachment } from './schema/media-nodes.js';
 export { InlineMath, BlockMath, MATH_EXTENSIONS } from './schema/math-nodes.js';
 export { Callout, Details, DetailsSummary, DetailsContent, TableOfContents, CellBackground, BLOCK_EXTENSIONS } from './schema/block-nodes.js';
 export {
-  CALLOUT_KINDS, CELL_SHADES, IMAGE_ALIGNS, DISPLAY_WIDTH_MIN, DISPLAY_WIDTH_MAX, CAPTION_MAX,
+  CALLOUT_KINDS, CELL_SHADES, CELL_SHADES_LIGHT, CELL_SHADES_STRONG, isStrongShade, lightShadeOf, IMAGE_ALIGNS, DISPLAY_WIDTH_MIN, DISPLAY_WIDTH_MAX, CAPTION_MAX,
   calloutKind, cellShade, imageAlign, imageDisplayWidth, imageCaption
 } from './leaves/block-values.js';
 export { KOSKO_ENML, ENML_COLUMN_PX, displayWidthOfPixels, displayWidthOfMedia } from './enml/enml-kosko-blocks.js';
