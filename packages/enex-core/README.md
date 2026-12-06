@@ -49,6 +49,14 @@ The part of [Kosko](https://kosko.app) that has to give the same answer everywhe
 - **`NOTE_SCHEMA_VERSION` is 3** (0.6.0). A note holding a quote with a valid `sourceItem` needs version 3, and
   `degradeDoc` against an older schema keeps the quote and its words and counts the attributes it dropped.
 
+- **0.7.0 adds seven strong cell shades** (Kosko doc 772): `strong-grey` … `strong-purple`, a dark fill drawn with
+  white ink, stored as names like the light seven (`CELL_SHADES` is now fourteen: the light seven, then their strong
+  twins; `CELL_SHADES_LIGHT`, `CELL_SHADES_STRONG`, `isStrongShade`, `lightShadeOf`). `cellShadeOfColour` returns
+  the strong twin when white text out-contrasts black on the fill (relative luminance below 0.179), so Word's header
+  rows and dark Evernote fills land strong. `NOTE_PALETTE.cellLight` carries all fourteen export colours.
+  **`NOTE_SCHEMA_VERSION` is 4**: a note holding a strong shade needs version 4; one with only light shades still
+  needs 2.
+
 - **0.6.1** makes a stored source equal to what an Evernote file can carry back. A cite line whose link text is
   its own address (whole, or cut to 200 units) reads as a source with no title. `quoteSourceTitle` also takes
   out half a surrogate pair, U+FFFE and U+FFFF, and `quoteSourceUrl` refuses an address holding one: XML 1.0

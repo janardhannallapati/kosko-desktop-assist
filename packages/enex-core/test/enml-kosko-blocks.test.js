@@ -333,6 +333,6 @@ describe('table cell shade', () => {
     expect(cellShadeOfColour('#FCF4DB')).toBe('yellow');
     expect(cellShadeOfColour('')).toBeNull();
     expect(cellShadeOfColour(null)).toBeNull();
-    expect(cellShadeOfColour('#000000')).toBe('grey');
+    expect(cellShadeOfColour('#000000')).toBe('strong-grey'); // a dark fill is strong (0.7.0, Kosko 772)
   });
 });

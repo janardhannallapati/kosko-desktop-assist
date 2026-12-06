@@ -297,8 +297,8 @@ describe('degradeDoc: edges', () => {
 });
 
 describe('schemaVersionNeeded: the number a save is checked against', () => {
-  it('this release writes schema version 3 (0.6.0; the 3 cases are in degrade-quote-source.test.js)', () => {
-    expect(NOTE_SCHEMA_VERSION).toBe(3);
+  it('this release writes schema version 4 (0.7.0; the 3 cases are in degrade-quote-source.test.js, the 4 cases in cell-strong-shades.test.js)', () => {
+    expect(NOTE_SCHEMA_VERSION).toBe(4);
   });
 
   it('a note with none of the 0.5.0 blocks needs version 1 (benign: an old tab may still save it)', () => {

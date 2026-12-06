@@ -5,7 +5,11 @@
 // note is JSON a client wrote: nothing between the database and `renderHTML` checks an attribute. A value
 // that fails a rule is never repaired from its own text; it becomes the default.
 export const CALLOUT_KINDS = Object.freeze(['note', 'info', 'tip', 'warning', 'danger']);
-export const CELL_SHADES = Object.freeze(['grey', 'red', 'orange', 'yellow', 'green', 'blue', 'purple']);
+// The seven light shades (0.5.0), then their seven strong twins (0.7.0, Kosko 772): a dark fill drawn with white ink.
+// A strong shade is a NAME like the others, never a flag beside one, so "strong with no shade" cannot be stored.
+export const CELL_SHADES_LIGHT = Object.freeze(['grey', 'red', 'orange', 'yellow', 'green', 'blue', 'purple']);
+export const CELL_SHADES_STRONG = Object.freeze(CELL_SHADES_LIGHT.map((shade) => `strong-${shade}`));
+export const CELL_SHADES = Object.freeze([...CELL_SHADES_LIGHT, ...CELL_SHADES_STRONG]);
 export const IMAGE_ALIGNS = Object.freeze(['left', 'center', 'right']);
 export const DISPLAY_WIDTH_MIN = 10;
 export const DISPLAY_WIDTH_MAX = 100;
@@ -18,6 +22,14 @@ const oneOf = (list, value) => (typeof value === 'string' && list.includes(value
 export const calloutKind = (value) => oneOf(CALLOUT_KINDS, value) ?? 'note';
 
 export const cellShade = (value) => oneOf(CELL_SHADES, value);
+
+export const isStrongShade = (value) => oneOf(CELL_SHADES_STRONG, value) !== null;
+
+// A shade's light twin: itself for a light shade, the name after `strong-` for a strong one, null for anything else.
+export const lightShadeOf = (value) => {
+  const shade = cellShade(value);
+  return shade === null ? null : shade.replace(/^strong-/, '');
+};
 
 export const imageAlign = (value) => oneOf(IMAGE_ALIGNS, value);
 

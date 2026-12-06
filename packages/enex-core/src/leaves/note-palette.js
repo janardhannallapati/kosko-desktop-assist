@@ -22,7 +22,15 @@ export const NOTE_PALETTE = Object.freeze({
     yellow: '#fcf4db',
     green: '#e7f9ed',
     blue: '#eff5fe',
-    purple: '#f6f3fe'
+    purple: '#f6f3fe',
+    // The strong shades (Kosko 772): dark fills, each measured with white ink at 4.5:1 or better.
+    'strong-grey': '#3f3f46',
+    'strong-red': '#b42323',
+    'strong-orange': '#a83f0f',
+    'strong-yellow': '#7c5a06',
+    'strong-green': '#18703f',
+    'strong-blue': '#1f4f8f',
+    'strong-purple': '#6631c4'
   }),
   // The highlight an imported `--en-highlight` gets when Evernote did not say which colour.
   highlightImportDefault: 'yellow'

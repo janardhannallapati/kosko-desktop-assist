@@ -19,10 +19,11 @@
 // to have read that note correctly.
 
 import { readQuoteSource } from '../leaves/quote-source.js';
+import { isStrongShade } from '../leaves/block-values.js';
 
-// 1: everything through 0.4.x. 2: the 0.5.0 blocks. 3: a quote's source (0.6.0). Raised only when a release
-// adds something an older reader would lose.
-export const NOTE_SCHEMA_VERSION = 3;
+// 1: everything through 0.4.x. 2: the 0.5.0 blocks. 3: a quote's source (0.6.0). 4: a strong cell shade (0.7.0).
+// Raised only when a release adds something an older reader would lose.
+export const NOTE_SCHEMA_VERSION = 4;
 
 const V2_NODES = new Set(['callout', 'details', 'detailsSummary', 'detailsContent', 'tableOfContents']);
 // A Map, not an object: `type` is text a client wrote, and "constructor" or "__proto__" must find nothing.
@@ -36,6 +37,9 @@ const isSet = (v) => v !== null && v !== undefined;
 // decides, as it does for every reader: a quote whose item is missing or is not a uuid has no source, renders
 // as a plain quote everywhere, and so needs no newer reader.
 const isSourcedQuote = (node) => node.type === 'blockquote' && readQuoteSource(node) !== null;
+// 0.7.0 (Kosko 772): a reader before it knows seven shade names, so it reads a strong shade as none and its next save
+// stores the cell unshaded. Only a real strong name counts; a value no reader draws is not a reason to refuse anyone.
+const isStrongCell = (node) => (node.type === 'tableCell' || node.type === 'tableHeader') && isNode(node.attrs) && isStrongShade(node.attrs.background);
 
 export function schemaVersionNeeded(doc) {
   if (!isNode(doc)) return 1;
@@ -43,9 +47,10 @@ export function schemaVersionNeeded(doc) {
   const stack = [doc];
   while (stack.length) {
     const node = stack.pop();
-    if (isSourcedQuote(node)) return 3;
+    if (isStrongCell(node)) return 4;
+    if (isSourcedQuote(node)) needed = Math.max(needed, 3);
     const attrs = V2_ATTRS.get(node.type);
-    if (V2_NODES.has(node.type) || (attrs && isNode(node.attrs) && attrs.some((name) => isSet(node.attrs[name])))) needed = 2;
+    if (V2_NODES.has(node.type) || (attrs && isNode(node.attrs) && attrs.some((name) => isSet(node.attrs[name])))) needed = Math.max(needed, 2);
     for (const child of childrenOf(node)) stack.push(child);
   }
   return needed;

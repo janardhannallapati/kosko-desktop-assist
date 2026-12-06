@@ -129,8 +129,8 @@ describe('schemaVersionNeeded: 1, 2 and 3', () => {
   const docOf = (...content) => ({ type: 'doc', content });
   const callout = { type: 'callout', attrs: { kind: 'tip' }, content: [para(text('x'))] };
 
-  it('this release writes schema version 3', () => {
-    expect(NOTE_SCHEMA_VERSION).toBe(3);
+  it('this release writes schema version 4 (a strong cell shade, 0.7.0)', () => {
+    expect(NOTE_SCHEMA_VERSION).toBe(4);
   });
 
   it('a plain note needs 1; a plain quote does not need 3', () => {
