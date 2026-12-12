@@ -46,8 +46,10 @@ async function probeRun(maxNotes, extra = {}) {
   const port = 19000 + Math.floor(Math.random() * 1000);
   const logs = [];
   const done = runProbe({ outDir, port, maxNotes, planWaitMinutes: 1, origin: 'https://mcp.test', fetchImpl: evernoteFake(), log: (l) => logs.push(l) });
-  const signIn = await until(() => readFile(path.join(outDir, 'sign-in-url.txt'), 'utf8'));
-  const state = new URL(signIn.trim()).searchParams.get('state');
+  // Parsed inside until(): the probe's writeFile creates the file empty before it writes the URL, so a read in between
+  // got '' and new URL('') threw outside the retry (CI, desktop-assist PR #26, 2026-12-12: Invalid URL, then a 5 min hang).
+  const signIn = await until(async () => new URL((await readFile(path.join(outDir, 'sign-in-url.txt'), 'utf8')).trim()));
+  const state = signIn.searchParams.get('state');
   await until(() => fetch(`http://127.0.0.1:${port}/callback?code=CODE-SECRET-99&state=${state}`));
   await until(() => access(path.join(outDir, 'tools.json')));
   // Written to a temp name, then renamed: the probe polls for plan.json and consumes it on sight, so a plain writeFile
